@@ -6,8 +6,8 @@
 <meta name="description" content="One island a day, one match, one try. How much of it can you burn?">
 <meta property="og:title" content="One Match">
 <meta property="og:description" content="One island a day, one match, one try. How much of it can you burn?">
-<meta property="og:image" content="https://bwmannering.github.io/one-match-play/preview.png">
-<meta property="og:url" content="https://bwmannering.github.io/one-match-play/">
+<meta property="og:image" content="https://onematch.lol/preview.png">
+<meta property="og:url" content="https://onematch.lol/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A daily pixel-art fire game. Everyone gets the same island each day: look for 15 seconds, strike one match in one place, and watch the fire spread through city, farms, woods and harbor. Share your score like a daily word puzzle. Also a practice island that changes monthly.">
 <style>
@@ -39,7 +39,7 @@ WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABigMtYAJ/fgBgAABgAn9/AX
   };
   island(day, 0);
   if (kept.score < 0 && kept.used) { S()[0] = 0; S()[12] = kept.used; if (kept.struck >= 0) e.match_resume(sp, 800, cp, C, kept.struck); }
-  const LINK = 'https://bwmannering.github.io/one-match-play/';
+  const LINK = 'https://onematch.lol/';
   const share = () => {
     const s = S(), daily = s[7] === 0;
     const parts = s[0] === 2 ? [0, 1, 2, 3, 4, 5].map(z => s[784 + z] ? Math.floor(s[790 + z] * 100 / s[784 + z]) : 0) : kept.parts;

@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://bwmannering.github.io/one-match-play/preview.png">
 <meta property="og:url" content="https://bwmannering.github.io/one-match-play/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A daily pixel-art fire game. Everyone gets the same island each day: look for 15 seconds, strike one match in one place, and watch the fire spread through city, farms, woods and harbor. Share your score like a daily word puzzle. Also practice islands.">
+<meta name="claude:search" content="A daily pixel-art fire game. Everyone gets the same island each day: look for 15 seconds, strike one match in one place, and watch the fire spread through city, farms, woods and harbor. Share your score like a daily word puzzle. Also one practice island.">
 <style>
   html,body{margin:0;height:100%;background:#102848;overflow:hidden;overscroll-behavior:none}
   canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -142,7 +142,8 @@ WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABigMtYAJ/fgBgAABgAn9/AX
   addEventListener('click', ev => {
     const hit = over(ev);
     if (hit === 1) share();
-    if (hit === 2) { want = 1; island(30000 + Math.floor(Math.random() * 30000), 1); S()[0] = 0; }
+    // Practice is always the same island. Endless ones are for later.
+    if (hit === 2) { want = 1; island(404, 1); S()[0] = 0; }
   });
   addEventListener('keydown', ev => { if (ev.code === 'KeyM') { mute = !mute; if (gain) gain.gain.value = mute ? 0 : 0.3; } });
   addEventListener('contextmenu', ev => ev.preventDefault());

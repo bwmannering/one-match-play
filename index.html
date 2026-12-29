@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://bwmannering.github.io/one-match-play/preview.png">
 <meta property="og:url" content="https://bwmannering.github.io/one-match-play/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A daily pixel-art fire game. Everyone gets the same island each day: look for 15 seconds, strike one match in one place, and watch the fire spread through city, farms, woods and harbor. Share your score like a daily word puzzle. Also one practice island.">
+<meta name="claude:search" content="A daily pixel-art fire game. Everyone gets the same island each day: look for 15 seconds, strike one match in one place, and watch the fire spread through city, farms, woods and harbor. Share your score like a daily word puzzle. Also a practice island that changes monthly.">
 <style>
   html,body{margin:0;height:100%;background:#102848;overflow:hidden;overscroll-behavior:none}
   canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -139,12 +139,20 @@ WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABigMtYAJ/fgBgAABgAn9/AX
   };
   addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   addEventListener('blur', () => { fingers.clear(); pinch = null; busy = false; held = 0; });
-  addEventListener('click', ev => {
-    const hit = over(ev);
+  // Practice is one island a month, the same for everyone. Endless ones are for later.
+  const MONTHS = [1000, 1037, 1111, 1148, 3074, 3111, 4000, 4037, 4074, 4111, 4148, 404];
+  const push = hit => {
     if (hit === 1) share();
-    // Practice is always the same island. Endless ones are for later.
-    if (hit === 2) { want = 1; island(404, 1); S()[0] = 0; }
-  });
+    if (hit === 2) { want = 1; island(MONTHS[new Date().getMonth()], 1); S()[0] = 0; }
+  };
+  // iPads and iPhones send no click for a tap on a canvas, so fingers press when they lift.
+  let tapped = -1e9;
+  canvas.addEventListener('touchend', ev => {
+    const at = ev.changedTouches[0], hit = ev.touches.length ? 0 : over(at);
+    if (hit !== 1 && hit !== 2) return;
+    ev.preventDefault(); tapped = performance.now(); push(hit);
+  }, {passive: false});
+  canvas.addEventListener('click', ev => { if (performance.now() - tapped > 800) push(over(ev)); });
   addEventListener('keydown', ev => { if (ev.code === 'KeyM') { mute = !mute; if (gain) gain.gain.value = mute ? 0 : 0.3; } });
   addEventListener('contextmenu', ev => ev.preventDefault());
   let last = performance.now(), was = last, owed = 0, vx = cx, vy = cy, drawn = false, intro = S()[0] === 3 ? 1 : 0;

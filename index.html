@@ -288,7 +288,12 @@ WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABrAMvYAJ/fgBgAABgAn9/AX
     claiming = false;
   };
   const signOut = () => { const old = user; try { delete localStorage.oneMatchPaying; } catch {} remember(null); typed.value = ''; openBoard(); if (old) ask('/auth/v1/logout?scope=local', {}, old.access).catch(() => {}); };
-  typed.addEventListener('input', () => { typed.value = typed.value.replace(/[^A-Za-z0-9]/g, ''); S()[35] = 0; });
+  // Setting the value at all upsets some phone keyboards, so only when there is something to drop.
+  typed.addEventListener('input', () => { const ok = typed.value.replace(/[^A-Za-z0-9]/g, ''); if (ok !== typed.value) typed.value = ok; S()[35] = 0; });
+  // The real cursor lands wherever the hidden box is touched, but the one drawn is always at the end. Keep them together.
+  const toEnd = () => { const n = typed.value.length; if (document.activeElement === typed && typed.selectionStart === typed.selectionEnd && typed.selectionEnd !== n) typed.setSelectionRange(n, n); };
+  for (const k of ['focus', 'click', 'keydown', 'beforeinput']) typed.addEventListener(k, toEnd);
+  document.addEventListener('selectionchange', toEnd);
   typed.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Enter') S()[34] === 7 ? befriend() : claim(); });
   const canvas = document.querySelector('canvas'), g = canvas.getContext('2d');
   const sheet = (w, h) => Object.assign(document.createElement('canvas'), {width: w, height: h}).getContext('2d');

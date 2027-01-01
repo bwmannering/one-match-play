@@ -299,12 +299,13 @@ WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABswMwYAJ/fgBgAABgAn9/AX
   const endless = () => { const n = Math.floor(Math.random() * 45000); play(n < 20000 ? n : n + 20000, 3); };
   // The Climb: a ladder of islands, new each Monday, each asking for more than the last. The run that counts is kept here and with the
   // server, which burns every round itself (server/climb.sql). Free tries and runs for fun are kept nowhere.
-  const CLIMB = {"first":2973,"needs":[100,150,200,250,300,350,400,450,500,550,600,650,700,750,800,820,840,860,870,880,890,900],"weeks":[[39103,39017,39015,39145,39041,39027,39028,39095,39234,39066,39193,39012,39101,39112,39023,39175,39232,39090,39219,39196,39008,39083],[39050,39186,39235,39194,39072,39069,39238,39129,39109,39056,39179,39093,39121,39065,39181,39091,39171,39191,39104,39126,39074,39031],[39138,39153,39143,39040,39188,39205,39144,39010,39038,39148,39169,39025,39113,39053,39033,39071,39125,39075,39002,39170,39078,39105],[39197,39180,39189,39135,39239,39063,39088,39059,39156,39049,39060,39057,39225,39039,39237,39199,39212,39067,39124,39094,39084,39167],[39054,39195,39240,39160,39178,39026,39042,39051,39014,39100,39131,39006,39173,39206,39062,39233,39003,39068,39119,39073,39029,39229],[39120,39081,39134,39048,39224,39216,39152,39217,39176,39147,39141,39117,39223,39182,39070,39036,39210,39200,39018,39118,39215,39046]]}, week = Math.floor((day - 4) / 7), steps = CLIMB.weeks[(week - CLIMB.first) % CLIMB.weeks.length], TOP = CLIMB.needs.length;
+  const CLIMB = {"first":2973,"needs":[100,200,300,400,500,600,650,700,750,780,800,820,840,860,870,880,890,900],"weeks":[[39108,39109,39150,39234,39049,39141,39117,39121,39193,39088,39023,39071,39232,39090,39219,39196,39008,39083],[39162,39133,39098,39137,39204,39129,39006,39189,39053,39223,39101,39091,39171,39191,39094,39126,39074,39031],[39026,39132,39042,39217,39166,39059,39093,39225,39222,39173,39039,39175,39125,39075,39002,39170,39078,39105],[39160,39004,39216,39051,39028,39060,39025,39131,39182,39057,39062,39233,39212,39067,39124,39073,39084,39167],[39054,39165,39055,39014,39152,39169,39033,39017,39065,39206,39237,39104,39003,39068,39119,39210,39029,39229],[39120,39164,39048,39010,39147,39179,39012,39070,39113,39112,39181,39036,39199,39200,39018,39118,39215,39046]]}, week = Math.floor((day - 4) / 7), steps = CLIMB.weeks[(week - CLIMB.first) % CLIMB.weeks.length], TOP = CLIMB.needs.length;
+  const asks = [...CLIMB.needs, ...steps].join();
   let kept_ = null, at = null;
   const run = () => {
     if (!kept_) try { kept_ = JSON.parse(localStorage.oneMatchClimb); } catch {}
     // A run from before this week's islands changed starts over.
-    if (kept_?.week !== week || kept_.name !== user?.name || kept_.asks !== steps[0]) kept_ = {week, asks: steps[0], name: user?.name, used: 0, spots: [], got: [], sent: 0};
+    if (kept_?.week !== week || kept_.name !== user?.name || kept_.asks !== asks) kept_ = {week, asks, name: user?.name, used: 0, spots: [], got: [], sent: 0};
     return kept_;
   };
   const keepRun = () => { try { localStorage.oneMatchClimb = JSON.stringify(run()); } catch {} };
